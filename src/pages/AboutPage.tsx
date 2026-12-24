@@ -1,85 +1,89 @@
-const TEAM_MEMBERS = [
+interface AboutPageProps {
+  onNavigateContact: () => void;
+}
+
+const FEATURES = [
   {
-    index: 1,
-    studentId: 'Enter ID',
-    name: 'Enter Team Member 1 Name',
-    role: 'Frontend & XHTML/CSS',
+    title: 'Multi-Ingredient Search',
+    desc: 'Enter several pantry items separated by commas (for example, lentils, rice, garlic) and view dishes ranked by match count first.',
   },
   {
-    index: 2,
-    studentId: 'Enter ID',
-    name: 'Enter Team Member 2 Name',
-    role: 'JavaScript & Validation',
+    title: 'Shared Community Database',
+    desc: 'All recipes are stored in a centralized server database so every dish shared by a signed-in cook is immediately visible across all devices.',
   },
   {
-    index: 3,
-    studentId: 'Enter ID',
-    name: 'Enter Team Member 3 Name',
-    role: 'JSON/XML & Documentation',
+    title: 'Smart Recommendations',
+    desc: 'Every recipe detail view suggests related dishes that share the same category or overlapping staple ingredients for effortless meal planning.',
+  },
+  {
+    title: 'Secure Accounts & Control',
+    desc: 'Registered members can publish recipes tied directly to their account and delete only their own submissions, while administrators moderate the catalog.',
+  },
+  {
+    title: 'Print-Ready Recipe Cards',
+    desc: 'Keep the kitchen uncluttered by printing only the open recipe’s ingredients and instructions in a clean single-sheet layout.',
+  },
+  {
+    title: 'Responsive on Every Screen',
+    desc: 'Designed to adapt cleanly across desktop browsers, tablets, and mobile phones with touch-friendly filters and collapsible navigation.',
   },
 ];
 
-export default function AboutPage() {
+export default function AboutPage({ onNavigateContact }: AboutPageProps) {
   return (
     <section className="py-10 sm:py-14 px-4 sm:px-6 flex-1">
       <div className="max-w-[1200px] mx-auto">
-        <h1 className="text-2xl sm:text-3xl font-bold text-secondary mb-4">
-          About PickyPantry
-        </h1>
-        <p className="text-text-muted max-w-[800px] leading-relaxed mb-10">
-          PickyPantry is a responsive recipe discovery and management web application built for the{' '}
-          <strong className="text-secondary">
-            E-JUST University CNC111: Network and Web Programming
-          </strong>{' '}
-          course (Phase I &amp; Phase II). It helps users search dishes by ingredients, add their own recipes with full client-side RegEx validation, and export data in both JSON and XML formats.
-        </p>
-
-        <h2 className="text-xl font-bold text-secondary mb-4">
-          Team Information (Ordered by ID)
-        </h2>
-
-        {/* Desktop Table */}
-        <div className="hidden sm:block bg-white rounded-xl overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.08)] border border-border-sage/50">
-          <table className="w-full border-collapse text-left">
-            <thead className="bg-secondary text-white">
-              <tr>
-                <th className="px-5 py-3.5 text-sm font-semibold">#</th>
-                <th className="px-5 py-3.5 text-sm font-semibold">Student ID</th>
-                <th className="px-5 py-3.5 text-sm font-semibold">Full Name (English)</th>
-                <th className="px-5 py-3.5 text-sm font-semibold">Role</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border-sage">
-              {TEAM_MEMBERS.map((member) => (
-                <tr key={member.index}>
-                  <td className="px-5 py-4 text-sm text-secondary">{member.index}</td>
-                  <td className="px-5 py-4 text-sm text-text-muted italic">
-                    {member.studentId}
-                  </td>
-                  <td className="px-5 py-4 text-sm text-text-muted italic">
-                    {member.name}
-                  </td>
-                  <td className="px-5 py-4 text-sm text-secondary font-medium">
-                    {member.role}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="max-w-[780px] mb-9">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-secondary tracking-tight mb-4">
+            Cooking Smarter Begins in Your Own Pantry
+          </h1>
+          <p className="text-base sm:text-lg text-text-muted leading-relaxed">
+            PickyPantry is a collaborative recipe discovery platform built to help home cooks turn everyday staples into memorable meals. Instead of buying extra groceries for a single dish, search the ingredients already sitting on your shelf and cook with confidence.
+          </p>
         </div>
 
-        {/* Mobile Stacked Cards */}
-        <div className="sm:hidden flex flex-col gap-3">
-          {TEAM_MEMBERS.map((member) => (
+        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-[0_4px_16px_rgba(0,0,0,0.08)] border border-border-sage/60 border-l-4 border-l-primary mb-10">
+          <h2 className="text-xl sm:text-2xl font-bold text-secondary mb-2.5">
+            The Problem We Solve
+          </h2>
+          <p className="text-text-muted leading-relaxed">
+            Every week, good food goes unused simply because it is hard to decide what pairs well together after a long day. PickyPantry removes mealtime guesswork by ranking recipes according to how many of your available ingredients they actually use&mdash;helping you save money, cut kitchen waste, and discover new favorites.
+          </p>
+        </div>
+
+        <h2 className="text-2xl font-bold text-secondary mb-5">
+          Key Platform Features
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+          {FEATURES.map((feature) => (
             <div
-              key={member.index}
-              className="bg-white rounded-xl p-4 shadow-[0_4px_16px_rgba(0,0,0,0.08)] border border-border-sage/50 space-y-1"
+              key={feature.title}
+              className="bg-white p-6 rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-border-sage/60"
             >
-              <p className="text-sm text-text-muted italic">{member.studentId}</p>
-              <p className="text-base text-secondary italic">{member.name}</p>
-              <p className="text-sm font-semibold text-primary">{member.role}</p>
+              <h3 className="text-lg font-bold text-secondary mb-2">
+                {feature.title}
+              </h3>
+              <p className="text-sm text-text-muted leading-relaxed">
+                {feature.desc}
+              </p>
             </div>
           ))}
+        </div>
+
+        <div className="bg-primary text-white rounded-2xl p-7 sm:p-10 text-center shadow-[0_8px_24px_rgba(47,107,69,0.2)]">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-2.5">
+            Have a Question or Recipe Idea?
+          </h2>
+          <p className="text-white/90 max-w-[560px] mx-auto mb-6 leading-relaxed">
+            We love hearing from home cooks. Share feedback, report an issue, or send us your favorite pantry pairing.
+          </p>
+          <button
+            type="button"
+            onClick={onNavigateContact}
+            className="min-h-[44px] px-7 py-2.5 rounded-lg bg-white text-primary font-bold text-sm hover:bg-bg-light transition-colors cursor-pointer"
+          >
+            Contact Us
+          </button>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
-<!-- PAGE: About. Project description and team table. Behaviour: js/about.js -->
+<!-- PAGE: About. Product-focused overview of PickyPantry. Behaviour: js/about.js -->
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,56 +9,64 @@
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <!-- HEADER: site name + navigation, filled by renderHeader() in js/shared.js (same on every page) -->
+    <!-- HEADER: site name + navigation, filled by renderHeader() in js/shared.js -->
     <div id="site-header"></div>
 
     <div class="section">
         <div class="container">
-            <!-- INTRO: what the project is -->
-            <h1 class="u2 section-title">About PickyPantry</h1>
-            <p class="u3">
-                PickyPantry is a responsive recipe discovery and management web application built for the <strong>E-JUST University CNC111: Network and Web Programming</strong> course (Phase I &amp; Phase II). It helps users search dishes by ingredients, add their own recipes with full client-side RegEx validation, and export data in both JSON and XML formats.
-            </p>
+            <div class="about-hero">
+                <h1 class="section-title about-title">Cooking Smarter Begins in Your Own Pantry</h1>
+                <p class="about-lead">
+                    PickyPantry is a collaborative recipe discovery platform built to help home cooks turn everyday staples into memorable meals. Instead of buying extra groceries for a single dish, search the ingredients already sitting on your shelf and cook with confidence.
+                </p>
+            </div>
 
-            <!-- TEAM: replace each "Enter ID" and "Enter Team Member Name"; keep rows ordered by ID -->
-            <h2 class="u4">Team Information (Ordered by ID)</h2>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Student ID</th>
-                        <th>Full Name (English)</th>
-                        <th>Role</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td><em>Enter ID</em></td>
-                        <td><em>Enter Team Member 1 Name</em></td>
-                        <td>Frontend &amp; XHTML/CSS</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td><em>Enter ID</em></td>
-                        <td><em>Enter Team Member 2 Name</em></td>
-                        <td>JavaScript &amp; Validation</td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td><em>Enter ID</em></td>
-                        <td><em>Enter Team Member 3 Name</em></td>
-                        <td>JSON/XML &amp; Documentation</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="about-problem-box">
+                <h2>The Problem We Solve</h2>
+                <p>
+                    Every week, good food goes unused simply because it is hard to decide what pairs well together after a long day. PickyPantry removes mealtime guesswork by ranking recipes according to how many of your available ingredients they actually use&mdash;helping you save money, cut kitchen waste, and discover new favorites.
+                </p>
+            </div>
+
+            <h2 class="u4">Key Platform Features</h2>
+            <div class="steps-grid about-features">
+                <div class="step-card about-feature-card">
+                    <h3>Multi-Ingredient Search</h3>
+                    <p>Enter several pantry items separated by commas (for example, lentils, rice, garlic) and view dishes ranked by match count first.</p>
+                </div>
+                <div class="step-card about-feature-card">
+                    <h3>Shared Community Database</h3>
+                    <p>All recipes are stored in a centralized server database so every dish shared by a signed-in cook is immediately visible across all devices.</p>
+                </div>
+                <div class="step-card about-feature-card">
+                    <h3>Smart Recommendations</h3>
+                    <p>Every recipe detail view suggests related dishes that share the same category or overlapping staple ingredients for effortless meal planning.</p>
+                </div>
+                <div class="step-card about-feature-card">
+                    <h3>Secure Accounts &amp; Control</h3>
+                    <p>Registered members can publish recipes tied directly to their account and delete only their own submissions, while administrators moderate the catalog.</p>
+                </div>
+                <div class="step-card about-feature-card">
+                    <h3>Print-Ready Recipe Cards</h3>
+                    <p>Keep the kitchen uncluttered by printing only the open recipe&rsquo;s ingredients and instructions in a clean single-sheet layout.</p>
+                </div>
+                <div class="step-card about-feature-card">
+                    <h3>Responsive on Every Screen</h3>
+                    <p>Designed to adapt cleanly across desktop browsers, tablets, and mobile phones with touch-friendly filters and collapsible navigation.</p>
+                </div>
+            </div>
+
+            <div class="about-cta">
+                <h2>Have a Question or Recipe Idea?</h2>
+                <p>We love hearing from home cooks. Share feedback, report an issue, or send us your favorite pantry pairing.</p>
+                <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            </div>
         </div>
     </div>
 
-    <!-- FOOTER: filled by renderFooter() in js/shared.js (same on every page) -->
+    <!-- FOOTER: filled by renderFooter() in js/shared.js -->
     <div id="site-footer"></div>
 
-    <!-- SCRIPTS: shared.js first, because the page script uses its functions -->
     <script type="text/javascript" src="js/shared.js"></script>
     <script type="text/javascript" src="js/about.js"></script>
 </body>

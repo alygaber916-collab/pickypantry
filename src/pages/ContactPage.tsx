@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { saveContactMessage } from '../utils/storage';
+import { submitContact } from '../utils/api';
 
 interface ContactPageProps {
   onNotify: (message: string, type: 'success' | 'error') => void;
@@ -18,8 +18,9 @@ export default function ContactPage({ onNotify }: ContactPageProps) {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<ContactErrors>({});
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const cleanName = name.trim();
     const cleanEmail = email.trim();
@@ -43,19 +44,30 @@ export default function ContactPage({ onNotify }: ContactPageProps) {
       return;
     }
 
-    saveContactMessage({
-      name: cleanName,
-      email: cleanEmail,
-      subject: cleanSubject,
-      message: cleanMessage,
-    });
-
-    setName('');
-    setEmail('');
-    setSubject('');
-    setMessage('');
-    setErrors({});
-    onNotify('Thank you! Your message has been sent successfully.', 'success');
+    setSubmitting(true);
+    try {
+      await submitContact({
+        name: cleanName,
+        email: cleanEmail,
+        subject: cleanSubject,
+        message: cleanMessage,
+      });
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+      setErrors({});
+      onNotify('Thank you! Your message has been sent successfully.', 'success');
+    } catch (err) {
+      onNotify(
+        err instanceof Error
+          ? err.message
+          : 'Could not send your message. Please try again.',
+        'error'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -147,9 +159,10 @@ export default function ContactPage({ onNotify }: ContactPageProps) {
 
           <button
             type="submit"
-            className="w-full sm:w-auto min-h-[44px] px-7 py-2.5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors cursor-pointer"
+            disabled={submitting}
+            className="w-full sm:w-auto min-h-[44px] px-7 py-2.5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-dark disabled:opacity-60 transition-colors cursor-pointer"
           >
-            Send Message
+            {submitting ? 'Sending...' : 'Send Message'}
           </button>
         </form>
       </div>

@@ -2,17 +2,20 @@ import { FormEvent, useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import {
   CATEGORIES,
-  DEFAULT_RECIPE_IMAGE,
   DIFFICULTIES,
   Recipe,
   RecipeCategory,
   RecipeDifficulty,
 } from '../types/recipe';
+import { ApiError } from '../utils/api';
 
 interface AddRecipeModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (recipe: Omit<Recipe, 'id' | 'rating' | 'isUserAdded'>) => void;
+  onSave: (
+    recipe: Omit<Recipe, 'id' | 'rating' | 'isUserAdded' | 'user_id' | 'authorName'>
+  ) => Promise<void>;
+  onRequireAuth: (message: string) => void;
   onNotify: (message: string, type: 'success' | 'error') => void;
 }
 
@@ -30,6 +33,7 @@ export default function AddRecipeModal({
   isOpen,
   onClose,
   onSave,
+  onRequireAuth,
   onNotify,
 }: AddRecipeModalProps) {
   const [title, setTitle] = useState('');
@@ -42,6 +46,7 @@ export default function AddRecipeModal({
   const [ingredientsText, setIngredientsText] = useState('');
   const [instructionsText, setInstructionsText] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -67,7 +72,7 @@ export default function AddRecipeModal({
     setErrors({});
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const cleanTitle = title.trim();
     const cleanTime = prepTime.trim();
@@ -104,21 +109,35 @@ export default function AddRecipeModal({
       return;
     }
 
-    onSave({
-      title: cleanTitle,
-      category,
-      difficulty,
-      prepTime: cleanTime,
-      servings: parsedServings,
-      image: cleanImage || DEFAULT_RECIPE_IMAGE,
-      description: cleanDesc,
-      ingredients: ingredientsList,
-      instructions: instructionsList,
-    });
-
-    resetForm();
-    onClose();
-    onNotify(`"${cleanTitle}" added successfully!`, 'success');
+    setSubmitting(true);
+    try {
+      await onSave({
+        title: cleanTitle,
+        category,
+        difficulty,
+        prepTime: cleanTime,
+        servings: parsedServings,
+        image: cleanImage,
+        description: cleanDesc,
+        ingredients: ingredientsList,
+        instructions: instructionsList,
+      });
+      resetForm();
+      onClose();
+      onNotify(`"${cleanTitle}" saved to the shared database!`, 'success');
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        onClose();
+        onRequireAuth('Your session expired. Please sign in again to save your recipe.');
+      } else {
+        onNotify(
+          err instanceof Error ? err.message : 'Could not save recipe.',
+          'error'
+        );
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -319,9 +338,10 @@ export default function AddRecipeModal({
             </button>
             <button
               type="submit"
-              className="min-h-[42px] px-5 py-2.5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors cursor-pointer"
+              disabled={submitting}
+              className="min-h-[42px] px-5 py-2.5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-dark disabled:opacity-60 transition-colors cursor-pointer"
             >
-              Save Recipe
+              {submitting ? 'Saving...' : 'Save Recipe'}
             </button>
           </div>
         </form>

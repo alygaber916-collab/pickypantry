@@ -14,6 +14,10 @@ import { Recipe, RecipeCategory } from '../types/recipe';
 
 interface HomePageProps {
   recipes: Recipe[];
+  loading: boolean;
+  loadError: string;
+  canDelete: (recipe: Recipe) => boolean;
+  onRetry: () => void;
   onSearchSubmit: (query: string) => void;
   onCategorySelect: (category: RecipeCategory) => void;
   onBrowseAll: () => void;
@@ -35,6 +39,10 @@ const FEATURED_CATEGORIES: {
 
 export default function HomePage({
   recipes,
+  loading,
+  loadError,
+  canDelete,
+  onRetry,
   onSearchSubmit,
   onCategorySelect,
   onBrowseAll,
@@ -157,16 +165,34 @@ export default function HomePage({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {trendingRecipes.map((recipe) => (
-              <RecipeCard
-                key={recipe.id}
-                recipe={recipe}
-                onView={onViewRecipe}
-                onDeleteRequest={onDeleteRequest}
-              />
-            ))}
-          </div>
+          {loading ? (
+            <div className="bg-bg-light rounded-xl p-10 text-center border border-border-sage/60">
+              <p className="text-text-muted font-medium">Loading recipes from the server...</p>
+            </div>
+          ) : loadError ? (
+            <div className="bg-bg-light rounded-xl p-10 text-center border border-danger/25">
+              <p className="text-danger font-medium mb-4">{loadError}</p>
+              <button
+                type="button"
+                onClick={onRetry}
+                className="min-h-[40px] px-5 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors cursor-pointer"
+              >
+                Retry
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {trendingRecipes.map((recipe) => (
+                <RecipeCard
+                  key={recipe.id}
+                  recipe={recipe}
+                  canDelete={canDelete(recipe)}
+                  onView={onViewRecipe}
+                  onDeleteRequest={onDeleteRequest}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -191,7 +217,7 @@ export default function HomePage({
               {
                 num: '3',
                 title: 'Share Your Own',
-                desc: 'Use the + Add Recipe button to save and export your custom dishes as JSON or XML.',
+                desc: 'Sign in and use + Add Recipe to save your dishes to the shared community database.',
               },
             ].map((step) => (
               <div

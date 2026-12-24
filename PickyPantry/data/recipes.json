@@ -576,5 +576,293 @@
       "Cover with the remaining pastry, press down gently, and bake at 375\u00b0F (190\u00b0C) for 25\u201330 minutes until deeply golden and crisp.",
       "Invert onto a serving platter, drizzle immediately with cooled rosewater syrup, and scatter generously with crushed pistachios."
     ]
+  },
+  {
+    "id": 21,
+    "title": "Egyptian Red Lentil Soup",
+    "category": "Healthy",
+    "difficulty": "Easy",
+    "prepTime": "30 mins",
+    "servings": 4,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=800&q=80",
+    "description": "Warm, velvety Egyptian shorbet ads simmered with red lentils, potato, tomato, onion, garlic, and cumin, brightened with fresh lemon juice.",
+    "ingredients": [
+      "1.5 cups red lentils, rinsed",
+      "1 large potato, diced",
+      "1 large tomato, chopped",
+      "1 medium onion, chopped",
+      "3 cloves garlic, minced",
+      "2 carrots, sliced",
+      "4 cups vegetable or chicken broth",
+      "2 tbsp olive oil",
+      "1 tsp ground cumin",
+      "1/2 lemon, juiced"
+    ],
+    "instructions": [
+      "Heat olive oil in a large pot over medium heat and sauté chopped onion and garlic for 3 minutes until soft.",
+      "Add diced potato, carrots, tomato, and rinsed red lentils; stir well.",
+      "Pour in broth and ground cumin, bring to a boil, then simmer covered for 20 minutes until tender.",
+      "Blend the soup until completely smooth and creamy.",
+      "Season with salt and pepper, stir in fresh lemon juice, and serve hot with toasted bread."
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Potato and Onion Frittata",
+    "category": "Breakfast",
+    "difficulty": "Easy",
+    "prepTime": "25 mins",
+    "servings": 4,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80",
+    "description": "A golden skillet egg bake layered with tender pan-fried potatoes, caramelized onion, garlic, olive oil, and fresh herbs.",
+    "ingredients": [
+      "6 large eggs",
+      "2 medium potatoes, thinly sliced",
+      "1 large onion, thinly sliced",
+      "2 cloves garlic, minced",
+      "2 tbsp extra virgin olive oil",
+      "1/4 cup milk",
+      "1/4 cup grated cheddar or parmesan cheese",
+      "2 tbsp fresh parsley, chopped",
+      "Salt and black pepper"
+    ],
+    "instructions": [
+      "Heat olive oil in an oven-safe skillet and cook thinly sliced potatoes and onion over medium heat for 10 minutes until golden and tender.",
+      "Add minced garlic and cook for 1 minute until fragrant.",
+      "Whisk eggs, milk, salt, pepper, and parsley in a bowl, then pour evenly over the potatoes and onions.",
+      "Scatter grated cheese on top and cook undisturbed for 3 minutes until the edges set.",
+      "Transfer to the oven at 375°F (190°C) for 10 minutes until puffed and lightly golden. Slice and serve warm."
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Lemon Garlic Roast Chicken and Potatoes",
+    "category": "Main Course",
+    "difficulty": "Easy",
+    "prepTime": "55 mins",
+    "servings": 4,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80",
+    "description": "Crispy-skinned chicken roasted on one sheet pan with golden potato wedges, sweet onion, crushed garlic, olive oil, and bright lemon.",
+    "ingredients": [
+      "4 bone-in chicken thighs or breasts",
+      "4 medium potatoes, cut into wedges",
+      "1 large onion, cut into thick wedges",
+      "6 cloves garlic, smashed",
+      "3 tbsp olive oil",
+      "1 large lemon, juiced and zested",
+      "1 tsp dried oregano",
+      "1 tsp paprika",
+      "Salt and black pepper"
+    ],
+    "instructions": [
+      "Preheat oven to 425°F (220°C).",
+      "In a bowl, whisk olive oil, lemon juice, lemon zest, oregano, paprika, salt, and pepper.",
+      "Toss potato wedges, onion, and smashed garlic with half the marinade and spread in a roasting pan.",
+      "Coat chicken with the remaining marinade and arrange skin-side up on top of the potatoes.",
+      "Roast for 40–45 minutes until chicken is golden and cooked through and potatoes are crisp around the edges."
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Creamy Tomato and Garlic Pasta",
+    "category": "Quick & Easy",
+    "difficulty": "Easy",
+    "prepTime": "20 mins",
+    "servings": 3,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+    "description": "Comforting weeknight pasta coated in a silky tomato, sautéed onion, garlic, and parmesan sauce ready in just 20 minutes.",
+    "ingredients": [
+      "10 oz penne or spaghetti pasta",
+      "1 can (14 oz) crushed tomatoes",
+      "1 small onion, finely diced",
+      "4 cloves garlic, minced",
+      "2 tbsp olive oil",
+      "1/2 cup heavy cream or milk",
+      "1/3 cup grated parmesan cheese",
+      "1/2 tsp chili flakes",
+      "Fresh basil or parsley, salt, and pepper"
+    ],
+    "instructions": [
+      "Cook pasta in salted boiling water until al dente, reserving 1/2 cup of pasta water before draining.",
+      "Sauté diced onion in olive oil over medium heat for 4 minutes until translucent.",
+      "Stir in minced garlic and chili flakes and cook for 30 seconds.",
+      "Add crushed tomatoes and simmer for 6 minutes; stir in cream and parmesan until glossy.",
+      "Toss drained pasta into the sauce with a splash of pasta water, garnish with herbs, and serve hot."
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Spiced Chickpea and Spinach Rice",
+    "category": "Healthy",
+    "difficulty": "Easy",
+    "prepTime": "25 mins",
+    "servings": 4,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1546069901-d5bfd2cbfb1f?auto=format&fit=crop&w=800&q=80",
+    "description": "One-pot fragrant rice cooked with chickpeas, fresh baby spinach, diced tomato, onion, garlic, cumin, and a squeeze of lemon.",
+    "ingredients": [
+      "1.5 cups long-grain rice, rinsed",
+      "1 can (15 oz) chickpeas, drained",
+      "2 cups fresh baby spinach",
+      "1 medium tomato, diced",
+      "1 small onion, finely chopped",
+      "3 cloves garlic, minced",
+      "2 tbsp olive oil",
+      "1 tsp ground cumin",
+      "2.5 cups vegetable broth",
+      "1 tbsp fresh lemon juice"
+    ],
+    "instructions": [
+      "Heat olive oil in a saucepan and sauté chopped onion until lightly golden.",
+      "Add minced garlic, diced tomato, and cumin; cook for 2 minutes.",
+      "Stir in rinsed rice and chickpeas, then pour in vegetable broth and bring to a boil.",
+      "Cover, reduce heat to low, and cook for 15 minutes until rice absorbs all liquid.",
+      "Fold in fresh spinach until wilted, drizzle with lemon juice, and fluff with a fork before serving."
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Classic Chicken and Rice Soup",
+    "category": "Main Course",
+    "difficulty": "Easy",
+    "prepTime": "35 mins",
+    "servings": 4,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80",
+    "description": "Soothing homestyle soup with tender shredded chicken, fluffy rice, sweet carrots, onion, garlic, and bright fresh lemon.",
+    "ingredients": [
+      "2 boneless chicken breasts",
+      "1/2 cup short-grain rice, rinsed",
+      "1 medium onion, diced",
+      "2 carrots, sliced",
+      "3 cloves garlic, minced",
+      "5 cups chicken broth",
+      "1 tbsp olive oil",
+      "2 tbsp fresh lemon juice",
+      "Fresh parsley, salt, and black pepper"
+    ],
+    "instructions": [
+      "Sauté diced onion and carrots in olive oil over medium heat for 5 minutes.",
+      "Add minced garlic and cook for 30 seconds until fragrant.",
+      "Pour in chicken broth and add chicken breasts; simmer gently for 15 minutes until cooked through.",
+      "Remove chicken to shred with two forks, while adding rinsed rice to the broth to cook for 12 minutes.",
+      "Return shredded chicken to the pot, finish with lemon juice and parsley, and serve steaming hot."
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Crispy Egg and Lentil Mujadara",
+    "category": "Main Course",
+    "difficulty": "Medium",
+    "prepTime": "40 mins",
+    "servings": 4,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
+    "description": "Fragrant spiced brown lentils and rice crowned with deeply caramelized onions, olive oil, and golden soft-fried eggs.",
+    "ingredients": [
+      "1 cup brown lentils",
+      "1 cup long-grain rice, rinsed",
+      "2 large onions, thinly sliced",
+      "4 large eggs",
+      "3 tbsp olive oil",
+      "2 cloves garlic, minced",
+      "1 tsp ground cumin",
+      "1/2 tsp cinnamon",
+      "Salt and black pepper"
+    ],
+    "instructions": [
+      "Cook sliced onions in 2 tbsp olive oil over medium heat for 15–18 minutes until deeply golden and crispy. Set aside.",
+      "Boil brown lentils in 3 cups salted water for 12 minutes until partially tender.",
+      "Stir in rinsed rice, minced garlic, cumin, and cinnamon; cover and simmer on low for 18 minutes.",
+      "Fry eggs in the remaining olive oil until edges are crisp and yolks stay runny.",
+      "Fluff lentil rice onto plates, top generously with crispy onions, and crown each serving with a fried egg."
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Baked Garlic Tomato Egg Toast",
+    "category": "Breakfast",
+    "difficulty": "Easy",
+    "prepTime": "15 mins",
+    "servings": 2,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=800&q=80",
+    "description": "Crusty toast rubbed with garlic and olive oil, layered with juicy sliced tomato, melted cheese, and a softly baked egg on top.",
+    "ingredients": [
+      "2 thick slices rustic bread",
+      "2 large eggs",
+      "1 ripe tomato, thinly sliced",
+      "2 cloves garlic",
+      "1 tbsp extra virgin olive oil",
+      "1/4 cup grated mozzarella or cheddar cheese",
+      "Fresh parsley, salt, and black pepper"
+    ],
+    "instructions": [
+      "Preheat oven to 400°F (200°C) and brush bread slices lightly with olive oil.",
+      "Rub raw garlic cloves over the bread and toast for 3 minutes until crisp at the edges.",
+      "Press the center of each slice lightly, top with tomato slices and a border of grated cheese.",
+      "Crack one egg onto each toast, season with salt and pepper, and bake for 9–11 minutes until whites set.",
+      "Scatter chopped parsley on top and serve immediately."
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Quick Chicken and Pasta Skillet",
+    "category": "Quick & Easy",
+    "difficulty": "Easy",
+    "prepTime": "25 mins",
+    "servings": 4,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=800&q=80",
+    "description": "Seared garlic chicken tossed in a single pan with pasta, diced tomato, sweet onion, wilted baby spinach, and melted parmesan.",
+    "ingredients": [
+      "1 lb boneless chicken breasts, cubed",
+      "8 oz penne or fusilli pasta",
+      "1 can (14 oz) diced tomatoes",
+      "1 small onion, chopped",
+      "3 cloves garlic, minced",
+      "2 cups fresh baby spinach",
+      "2 tbsp olive oil",
+      "1/3 cup grated parmesan cheese",
+      "1 tsp Italian seasoning"
+    ],
+    "instructions": [
+      "Boil pasta until al dente and drain, saving a splash of cooking water.",
+      "Heat olive oil in a large skillet and sear seasoned chicken cubes until golden and cooked through.",
+      "Add chopped onion and minced garlic; cook for 3 minutes until softened.",
+      "Pour in diced tomatoes and Italian seasoning, simmering for 5 minutes.",
+      "Toss in cooked pasta, baby spinach, and parmesan until the spinach wilts and the sauce coats every piece."
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Warm Rice Pudding",
+    "category": "Dessert",
+    "difficulty": "Medium",
+    "prepTime": "35 mins",
+    "servings": 4,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80",
+    "description": "Classic creamy Egyptian roz bel laban simmered slowly with short-grain rice, whole milk, vanilla, cinnamon, and crushed pistachios.",
+    "ingredients": [
+      "1/2 cup short-grain rice, rinsed",
+      "4 cups whole milk",
+      "1/2 cup granulated sugar",
+      "1 cup water",
+      "1 tsp vanilla extract",
+      "1/2 tsp ground cinnamon",
+      "2 tbsp crushed pistachios or raisins"
+    ],
+    "instructions": [
+      "Combine rinsed rice and water in a saucepan and simmer gently for 10 minutes until the water is mostly absorbed.",
+      "Pour in whole milk and stir well over medium-low heat.",
+      "Cook slowly for 20 minutes, stirring frequently so the rice does not stick, until thick and creamy.",
+      "Stir in granulated sugar and vanilla extract and cook for 3 minutes more.",
+      "Ladle into serving bowls, dust with cinnamon and crushed pistachios, and enjoy warm or chilled."
+    ]
   }
 ]

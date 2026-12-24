@@ -5,6 +5,10 @@ import { CATEGORIES, DIFFICULTIES, Recipe } from '../types/recipe';
 
 interface RecipesPageProps {
   recipes: Recipe[];
+  loading: boolean;
+  loadError: string;
+  canDelete: (recipe: Recipe) => boolean;
+  onRetry: () => void;
   searchQuery: string;
   selectedCategory: string;
   selectedDifficulty: string;
@@ -18,6 +22,10 @@ interface RecipesPageProps {
 
 export default function RecipesPage({
   recipes,
+  loading,
+  loadError,
+  canDelete,
+  onRetry,
   searchQuery,
   selectedCategory,
   selectedDifficulty,
@@ -118,27 +126,47 @@ export default function RecipesPage({
           </select>
         </div>
 
-        <p className="text-sm font-semibold text-text-muted mb-5">
-          Showing {filteredRecipes.length} recipe{filteredRecipes.length === 1 ? '' : 's'}
-        </p>
-
-        {filteredRecipes.length === 0 ? (
+        {loading ? (
           <div className="bg-white rounded-xl p-10 text-center border border-border-sage/60 shadow-sm">
-            <p className="text-text-muted">
-              No recipes found matching your filters. Try adjusting your search or adding your own!
-            </p>
+            <p className="text-text-muted font-medium">Loading recipes from the server...</p>
+          </div>
+        ) : loadError ? (
+          <div className="bg-white rounded-xl p-10 text-center border border-danger/25 shadow-sm">
+            <p className="text-danger font-medium mb-4">{loadError}</p>
+            <button
+              type="button"
+              onClick={onRetry}
+              className="min-h-[40px] px-5 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors cursor-pointer"
+            >
+              Retry
+            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredRecipes.map((recipe) => (
-              <RecipeCard
-                key={recipe.id}
-                recipe={recipe}
-                onView={onViewRecipe}
-                onDeleteRequest={onDeleteRequest}
-              />
-            ))}
-          </div>
+          <>
+            <p className="text-sm font-semibold text-text-muted mb-5">
+              Showing {filteredRecipes.length} recipe{filteredRecipes.length === 1 ? '' : 's'}
+            </p>
+
+            {filteredRecipes.length === 0 ? (
+              <div className="bg-white rounded-xl p-10 text-center border border-border-sage/60 shadow-sm">
+                <p className="text-text-muted">
+                  No recipes found matching your filters. Try adjusting your search or adding your own!
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredRecipes.map((recipe) => (
+                  <RecipeCard
+                    key={recipe.id}
+                    recipe={recipe}
+                    canDelete={canDelete(recipe)}
+                    onView={onViewRecipe}
+                    onDeleteRequest={onDeleteRequest}
+                  />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

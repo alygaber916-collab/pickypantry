@@ -1,11 +1,11 @@
 /**
- * PickyPantry - Contact Form RegEx Validation
- * Sends to api/contact.php when available, otherwise saves locally
- * so the form works on mobile, GitHub Pages, and static hosting too.
+ * PickyPantry - Contact Form Validation & Server-Side Persistence
  */
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     renderHeader("contact");
     renderFooter();
+    await loadSession();
+    renderHeader("contact");
 
     const form = document.getElementById("contact-form");
     form.addEventListener("submit", async (e) => {
@@ -33,27 +33,15 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        let sentViaPhp = false;
-        if (isHttpProtocol()) {
-            try {
-                await api("api/contact.php", {
-                    method: "POST",
-                    body: JSON.stringify({ name, email, subject, message })
-                });
-                sentViaPhp = true;
-            } catch (err) {
-                if (err && /check your name/i.test(err.message)) {
-                    showToast(err.message, "error");
-                    return;
-                }
-            }
+        try {
+            await api("api/contact.php", {
+                method: "POST",
+                body: JSON.stringify({ name, email, subject, message })
+            });
+            form.reset();
+            showToast("Thank you! Your message has been saved successfully.");
+        } catch (err) {
+            showToast(err.message || "Could not send message to the server.", "error");
         }
-
-        if (!sentViaPhp) {
-            saveContactMessageLocally({ name, email, subject, message });
-        }
-
-        form.reset();
-        showToast("Thank you! Your message has been sent successfully.");
     });
 });

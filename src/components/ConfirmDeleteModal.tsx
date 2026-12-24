@@ -23,8 +23,8 @@ export default function ConfirmDeleteModal({
       <div className="bg-white rounded-2xl w-full max-w-[420px] p-6 sm:p-7 shadow-2xl text-center">
         <h2 className="text-xl font-bold text-secondary mb-2">Delete Recipe?</h2>
         <p className="text-text-muted text-sm mb-6">
-          Are you sure you want to delete{' '}
-          <span className="font-semibold text-secondary">&ldquo;{recipe.title}&rdquo;</span>?
+          This will permanently remove{' '}
+          <span className="font-semibold text-secondary">&ldquo;{recipe.title}&rdquo;</span> from the shared database.
         </p>
         <div className="flex justify-center gap-3 flex-wrap">
           <button

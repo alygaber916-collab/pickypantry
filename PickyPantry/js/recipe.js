@@ -1,10 +1,23 @@
 /**
- * PickyPantry - Recipes Browse, Filter & Detail Modal
+ * PickyPantry - Recipes Browse, Multi-Ingredient Search, Detail Modal & Related Recipes
  */
+let openDetailRecipeId = null;
+
 document.addEventListener("DOMContentLoaded", async () => {
     renderHeader("recipes");
     renderFooter();
-    await loadRecipes();
+    await loadSession();
+    renderHeader("recipes");
+
+    try {
+        await loadRecipes();
+    } catch (e) {
+        const grid = document.getElementById("all-recipes-grid");
+        if (grid) {
+            grid.innerHTML = `<p class="empty-message">Could not reach the server database. Please ensure the site is running through PHP.</p>`;
+        }
+        return;
+    }
 
     const params = new URLSearchParams(window.location.search);
     const searchInput = document.getElementById("search-input");
@@ -33,6 +46,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     window.onRecipeAdded = applyFilters;
+    window.onRecipeDeleted = (deletedId) => {
+        if (Number(openDetailRecipeId) === Number(deletedId)) {
+            closeDetailModal();
+        }
+    };
 });
 
 function applyFilters() {
@@ -40,10 +58,8 @@ function applyFilters() {
     const cat = document.getElementById("category-filter").value;
     const diff = document.getElementById("difficulty-filter").value;
 
-    // "lentils, rice" -> ["lentils", "rice"]; one word or phrase still works as before
     const terms = q.split(",").map(t => t.trim()).filter(Boolean);
 
-    // how many of the typed terms appear in this recipe
     const countMatches = r => terms.filter(t =>
         r.title.toLowerCase().includes(t) ||
         r.description.toLowerCase().includes(t) ||
@@ -57,7 +73,6 @@ function applyFilters() {
         return matchesQuery && matchesCat && matchesDiff;
     });
 
-    // as in Phase I: the recipes that match more of your ingredients come first
     if (terms.length > 1) filtered.sort((a, b) => countMatches(b) - countMatches(a));
 
     const grid = document.getElementById("all-recipes-grid");
@@ -65,38 +80,72 @@ function applyFilters() {
     if (countEl) countEl.textContent = `Showing ${filtered.length} recipe${filtered.length === 1 ? "" : "s"}`;
 
     if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2rem;">No recipes found matching your filters. Try adding your own!</p>`;
+        grid.innerHTML = `<p class="empty-message">No recipes found matching your filters. Try adjusting your search or adding your own!</p>`;
     } else {
         grid.innerHTML = filtered.map(createRecipeCardHTML).join("");
     }
 }
 
-function openRecipeDetail(id) {
-    const recipe = getAllRecipes().find(r => r.id === id);
-    if (!recipe) return;
-    const modal = document.getElementById("detail-modal");
-    const body = document.getElementById("detail-modal-body");
-    body.innerHTML = `
-        <img src="${escapeHTML(recipe.image)}" alt="${escapeHTML(recipe.title)}" class="modal-recipe-img" />
-        <div class="recipe-meta" style="margin-bottom: 0.75rem;">
-            <span class="badge">${escapeHTML(recipe.category)}</span>
-            <span>⏱ ${escapeHTML(recipe.prepTime)} &bull; ${escapeHTML(recipe.difficulty)} &bull; Serves ${recipe.servings} &bull; ⭐ ${recipe.rating}</span>
+function buildRelatedRecipesHTML(recipe) {
+    const related = getRelatedRecipes(recipe, 4);
+    if (related.length === 0) return "";
+    const cards = related.map(item => `
+        <button type="button" class="related-card" onclick="openRecipeDetail(${item.id})">
+            <img src="${escapeHTML(sanitizeImageUrl(item.image))}" alt="${escapeHTML(item.title)}" />
+            <span class="related-card-body">
+                <span class="related-meta">${escapeHTML(item.category)} &middot; ${escapeHTML(item.prepTime)}</span>
+                <span class="related-title">${escapeHTML(item.title)}</span>
+            </span>
+        </button>
+    `).join("");
+
+    return `
+        <div class="related-section no-print">
+            <h3>Related Recipes</h3>
+            <p class="related-subtext">Dishes sharing a similar category or pantry ingredients.</p>
+            <div class="related-grid">${cards}</div>
         </div>
-        <h2 style="color: var(--secondary); margin-bottom: 0.5rem;">${escapeHTML(recipe.title)}</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.25rem;">${escapeHTML(recipe.description)}</p>
+    `;
+}
+
+function openRecipeDetail(id) {
+    const recipe = getAllRecipes().find(r => Number(r.id) === Number(id));
+    if (!recipe) return;
+    openDetailRecipeId = recipe.id;
+
+    const modal = document.getElementById("detail-modal");
+    const content = modal ? modal.querySelector(".modal-content") : null;
+    const body = document.getElementById("detail-modal-body");
+
+    const deleteBtn = canDeleteRecipe(recipe)
+        ? `<button type="button" class="btn btn-danger" onclick="deleteUserRecipe(${recipe.id})">Delete Recipe</button>`
+        : "";
+
+    body.innerHTML = `
+        <img src="${escapeHTML(sanitizeImageUrl(recipe.image))}" alt="${escapeHTML(recipe.title)}" class="modal-recipe-img" />
+        <div class="recipe-meta-text modal-meta-line">
+            ${escapeHTML(recipe.category)} &middot; ${escapeHTML(recipe.prepTime)} &middot; ${escapeHTML(recipe.difficulty)} &middot; Serves ${recipe.servings} &middot; Rating ${recipe.rating}
+        </div>
+        <h2 class="modal-recipe-title">${escapeHTML(recipe.title)}</h2>
+        <p class="modal-recipe-desc">${escapeHTML(recipe.description)}</p>
+        ${recipe.authorName ? `<p class="modal-author">Shared by ${escapeHTML(recipe.authorName)}</p>` : ""}
         <h3>Ingredients</h3>
         <ul>${recipe.ingredients.map(i => `<li>${escapeHTML(i)}</li>`).join("")}</ul>
         <h3>Instructions</h3>
         <ol>${recipe.instructions.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ol>
-        <div class="no-print" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
+        <div class="no-print modal-actions-row">
+            ${deleteBtn}
             <button type="button" class="btn btn-secondary" onclick="window.print()">Print Recipe</button>
             <button type="button" class="btn btn-outline" onclick="closeDetailModal()">Close</button>
         </div>
+        ${buildRelatedRecipesHTML(recipe)}
     `;
     modal.classList.add("open");
+    if (content) content.scrollTop = 0;
 }
 
 function closeDetailModal() {
+    openDetailRecipeId = null;
     const modal = document.getElementById("detail-modal");
     if (modal) modal.classList.remove("open");
 }

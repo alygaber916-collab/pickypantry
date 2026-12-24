@@ -4,8 +4,18 @@
 document.addEventListener("DOMContentLoaded", async () => {
     renderHeader("home");
     renderFooter();
-    await loadRecipes();
-    renderTrendingRecipes();
+    await loadSession();
+    renderHeader("home");
+
+    try {
+        await loadRecipes();
+        renderTrendingRecipes();
+    } catch (e) {
+        const grid = document.getElementById("trending-grid");
+        if (grid) {
+            grid.innerHTML = `<p class="empty-message">Could not reach the server database. Please run the site through PHP.</p>`;
+        }
+    }
 
     const searchForm = document.getElementById("hero-search-form");
     if (searchForm) {

@@ -1,25 +1,31 @@
 import { useState } from 'react';
 import { Menu, Plus, UtensilsCrossed, X } from 'lucide-react';
-import { PageRoute } from '../types/recipe';
+import { AuthUser, PageRoute } from '../types/recipe';
+import { AuthMode } from './AuthModal';
 
 interface HeaderProps {
   activePage: PageRoute;
+  user: AuthUser | null;
   onNavigate: (page: PageRoute) => void;
   onOpenAddRecipe: () => void;
+  onOpenAuth: (mode: AuthMode) => void;
+  onLogout: () => void;
 }
 
 const NAV_ITEMS: { id: PageRoute; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'recipes', label: 'Browse Recipes' },
-  { id: 'data', label: 'JSON & XML' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export default function Header({
   activePage,
+  user,
   onNavigate,
   onOpenAddRecipe,
+  onOpenAuth,
+  onLogout,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -33,6 +39,16 @@ export default function Header({
     onOpenAddRecipe();
   };
 
+  const handleAuthClick = (mode: AuthMode) => {
+    setMobileMenuOpen(false);
+    onOpenAuth(mode);
+  };
+
+  const handleLogoutClick = () => {
+    setMobileMenuOpen(false);
+    onLogout();
+  };
+
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-border-sage shadow-sm">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -40,7 +56,7 @@ export default function Header({
           <button
             type="button"
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-primary cursor-pointer"
+            className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-primary cursor-pointer shrink-0"
           >
             <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10 text-primary">
               <UtensilsCrossed className="w-5 h-5" />
@@ -50,7 +66,7 @@ export default function Header({
             </span>
           </button>
 
-          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1 lg:gap-2">
+          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1 lg:gap-1.5">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
@@ -65,10 +81,46 @@ export default function Header({
                 {item.label}
               </button>
             ))}
+
+            <span className="w-px h-5 bg-border-sage mx-1.5" aria-hidden="true" />
+
+            {user ? (
+              <>
+                <span className="text-sm font-semibold text-text-muted px-2 whitespace-nowrap">
+                  {user.name}
+                  {user.role === 'admin' ? ' · Admin' : ''}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleLogoutClick}
+                  className="px-3 py-1.5 rounded-lg border border-border-sage text-secondary text-sm font-semibold hover:border-primary hover:text-primary transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Sign Out
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleAuthClick('login')}
+                  className="px-3 py-2 rounded-lg text-sm font-semibold text-secondary hover:text-primary hover:bg-primary/5 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAuthClick('register')}
+                  className="px-3 py-2 rounded-lg text-sm font-semibold text-secondary hover:text-primary hover:bg-primary/5 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Register
+                </button>
+              </>
+            )}
+
             <button
               type="button"
               onClick={handleAddClick}
-              className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors cursor-pointer whitespace-nowrap shadow-sm"
+              className="ml-1.5 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors cursor-pointer whitespace-nowrap shadow-sm"
             >
               <Plus className="w-4 h-4" />
               Add Recipe
@@ -105,6 +157,42 @@ export default function Header({
                 {item.label}
               </button>
             ))}
+
+            <div className="my-1 border-t border-border-sage" />
+
+            {user ? (
+              <>
+                <p className="px-3 py-1.5 text-sm font-semibold text-text-muted">
+                  Signed in as {user.name}
+                  {user.role === 'admin' ? ' · Admin' : ''}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleLogoutClick}
+                  className="w-full text-left px-3 py-2.5 rounded-lg text-base font-semibold text-secondary hover:bg-primary/5 transition-colors cursor-pointer"
+                >
+                  Sign Out
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleAuthClick('login')}
+                  className="w-full text-left px-3 py-2.5 rounded-lg text-base font-semibold text-secondary hover:bg-primary/5 transition-colors cursor-pointer"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAuthClick('register')}
+                  className="w-full text-left px-3 py-2.5 rounded-lg text-base font-semibold text-secondary hover:bg-primary/5 transition-colors cursor-pointer"
+                >
+                  Register
+                </button>
+              </>
+            )}
+
             <button
               type="button"
               onClick={handleAddClick}

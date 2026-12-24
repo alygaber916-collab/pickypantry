@@ -7,7 +7,16 @@ export type RecipeCategory =
 
 export type RecipeDifficulty = 'Easy' | 'Medium' | 'Hard';
 
-export type PageRoute = 'home' | 'recipes' | 'data' | 'about' | 'contact';
+export type PageRoute = 'home' | 'recipes' | 'about' | 'contact';
+
+export type UserRole = 'user' | 'admin';
+
+export interface AuthUser {
+  id: number;
+  name: string;
+  email: string;
+  role: UserRole;
+}
 
 export interface Recipe {
   id: number;
@@ -22,14 +31,8 @@ export interface Recipe {
   ingredients: string[];
   instructions: string[];
   isUserAdded?: boolean;
-}
-
-export interface ContactMessage {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-  created: string;
+  user_id?: number | null;
+  authorName?: string;
 }
 
 export interface ToastItem {

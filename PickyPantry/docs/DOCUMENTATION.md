@@ -1,60 +1,51 @@
-# PickyPantry: Project Documentation
+# PickyPantry: Technical Documentation (Phase II)
 
-## Problem and goal
-Home cooks want to find a dish from the ingredients they have. PickyPantry lets them search, view, print, add and delete recipes across desktop, tablet, and mobile devices.
+## Overview
+PickyPantry is a multi-user recipe discovery and management platform powered by a centralized SQLite database (`data/pickypantry.db`). Home cooks can search recipes by multiple comma-separated pantry staples, inspect related dishes inside the recipe detail modal, register accounts to publish recipes, print clean recipe cards, and send feedback via the contact form.
 
-## Stakeholders
-Home cooks (main users), recipe contributors, site administrator, project team, course instructor and teaching assistants.
+## Functional Requirements
+1. Browse all server-stored recipes across all users and devices with immediate visibility after refresh.
+2. Search by title, description, or comma-separated ingredients (ranked by match count); filter by category and difficulty.
+3. Email-based registration, login, logout, and session check (`api/auth.php`).
+4. Authenticated users can publish new recipes tied strictly to their `user_id`.
+5. Only the recipe owner (`recipe.user_id === user.id`) or an Admin (`user.role === 'admin'`) can delete a recipe (`401` unauthenticated, `403` forbidden).
+6. Dynamic Related Recipes engine displaying up to 4 dishes inside the detail modal sharing the same category or overlapping ingredients.
+7. Print-only recipe detail view via `@media print`.
+8. Server-persisted Contact Us form with client-side and server-side validation.
 
-## Functional requirements
-1. Browse recipes and view their details.
-2. Search by title, description or ingredient (several terms can be separated by commas; better matches are listed first); filter by category and difficulty.
-3. Add a recipe; delete user-added recipes.
-4. Send a contact message.
-5. Export recipes as JSON or XML.
+## Deprecated & Removed Features
+- `data_view.html` and `js/data_view.js` (JSON/XML data view page) have been removed along with all navigation links.
+- Client-side `localStorage` recipe and message fallbacks have been removed to guarantee a single server-side source of truth.
 
-## Non-functional requirements
-- Usability: clear validation messages and mobile-friendly navigation.
-- Responsiveness: desktop, tablet, and mobile layouts (zero horizontal scrolling).
-- Security: server-side validation, prepared statements, escaped output.
-- Maintainability: separate HTML, CSS, JavaScript and PHP files.
-- Portability: works with PHP/SQLite on local or hosted servers, and automatically falls back to `data/recipes.json` + `localStorage` on static hosts (such as GitHub Pages) or mobile browsers without PHP.
+## Authentication API (`api/auth.php`)
+| Action | Method | Description | Status Codes |
+|---|---|---|---|
+| `?action=me` | `GET` | Returns `{ user }` for active session or `{ user: null }` | `200`, `405` |
+| `?action=register` | `POST` | Validates and registers a `user` account with `password_hash()` | `201`, `400`, `409`, `422` |
+| `?action=login` | `POST` | Verifies credentials with `password_verify()` and regenerates session ID | `200`, `400`, `401`, `422` |
+| `?action=logout` | `POST` | Clears session cookie and destroys server session | `200` |
 
-## Use case diagram
-```mermaid
-flowchart LR
-  U([Visitor]) --> A(Search and filter)
-  U --> B(View and print recipe)
-  U --> C(Add or delete recipe)
-  U --> D(Send message)
-  U --> E(Export JSON or XML)
-```
+## Recipes API (`api/recipes.php`)
+| Method | Auth | Description | Status Codes |
+|---|---|---|---|
+| `GET` | Public | Lists all recipes joined with creator name (`authorName`) | `200` |
+| `POST` | Required | Validates and inserts a recipe bound to session `user_id` | `201`, `401`, `422` |
+| `DELETE ?id={id}` | Owner or Admin | Deletes target recipe after checking ownership/role | `200`, `400`, `401`, `403`, `404` |
 
-## Sequence diagram: add recipe
-```mermaid
-sequenceDiagram
-  actor U as User
-  participant J as JavaScript
-  participant P as recipes.php / localStorage
-  participant D as SQLite / Browser Storage
-  U->>J: Submit form
-  J->>J: Regex validation
-  alt PHP server reachable
-    J->>P: POST JSON
-    P->>P: Validate again
-    P->>D: INSERT
-    P-->>J: 201 or 422
-  else Static / mobile / no PHP
-    J->>D: Save recipe in localStorage
-  end
-  J-->>U: Confirmation message
-```
-
-## Database tables (ER diagram)
-The two tables are independent.
+## Database Schema (ER Diagram)
 ```mermaid
 erDiagram
-  recipes { int id PK
+  users ||--o{ recipes : creates
+  users {
+    int id PK
+    text name
+    text email UK
+    text password_hash
+    text role "CHECK IN ('user','admin')"
+    text created_at
+  }
+  recipes {
+    int id PK
     text title
     text category
     text difficulty
@@ -65,11 +56,28 @@ erDiagram
     text description
     text ingredients
     text instructions
-    int isUserAdded }
-  messages { int id PK
+    int isUserAdded
+    int user_id FK
+  }
+  messages {
+    int id PK
     text name
     text email
     text subject
     text message
-    text created }
+    text created
+  }
 ```
+
+## Security Safeguards
+- **Password Storage:** `password_hash(..., PASSWORD_DEFAULT)` / `password_verify()` in PHP (and salted `scrypt` + `timingSafeEqual` in the Express preview). `password_hash` is never returned in API responses.
+- **SQL Injection Prevention:** Parameterized prepared statements everywhere.
+- **XSS Prevention:** `escapeHTML()` on all dynamic vanilla JS DOM inserts and strict `http://`/`https://` image URL checks.
+- **Session & CSRF Protection:** `HttpOnly`, `SameSite`, `session.use_strict_mode`, `session_regenerate_id(true)`, and Origin / `X-Requested-With` verification on mutations.
+
+## Resetting / Rebuilding `data/pickypantry.db`
+1. Stop any running PHP/Node server process.
+2. Delete `PickyPantry/data/pickypantry.db`.
+3. Trigger any HTTP request (such as loading `index.html` or `api/recipes.php`).
+
+The bootstrap code recreates all tables, seeds the default Admin account (`PICKYPANTRY_ADMIN_EMAIL` / `PICKYPANTRY_ADMIN_PASSWORD` env overrides supported), and inserts all 30 seed recipes from `data/recipes.json`.
