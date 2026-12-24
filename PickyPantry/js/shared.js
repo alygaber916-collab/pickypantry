@@ -304,6 +304,309 @@ const SEED_RECIPES_FALLBACK = [
             "Fill each shell with seasoned beef and top with lettuce, tomatoes, cheddar cheese, and sour cream."
         ],
         isUserAdded: false
+    },
+    {
+        id: 11,
+        title: "Egyptian Shakshouka",
+        category: "Breakfast",
+        difficulty: "Easy",
+        prepTime: "25 mins",
+        servings: 3,
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=800&q=80",
+        description: "Poached eggs nestled in a warmly spiced tomato, bell pepper, and garlic sauce topped with fresh herbs and warm flatbread.",
+        ingredients: [
+            "6 large eggs",
+            "1 can (14 oz) crushed tomatoes",
+            "1 red bell pepper, diced",
+            "1 medium onion, finely chopped",
+            "3 cloves garlic, minced",
+            "2 tbsp olive oil",
+            "1 tsp ground cumin",
+            "1 tsp smoked paprika",
+            "1/2 tsp chili flakes",
+            "Fresh parsley, salt, and black pepper"
+        ],
+        instructions: [
+            "Heat olive oil in a wide skillet over medium heat and sauté chopped onion and bell pepper until soft.",
+            "Stir in minced garlic, cumin, paprika, and chili flakes and cook for 1 minute until fragrant.",
+            "Pour in crushed tomatoes, season with salt and pepper, and simmer for 10 minutes until slightly thickened.",
+            "Make 6 small wells in the sauce and carefully crack one egg into each well.",
+            "Cover the skillet and cook on low heat for 6–8 minutes until egg whites are set and yolks remain tender.",
+            "Garnish with fresh parsley and serve straight from the pan with warm baladi bread."
+        ],
+        isUserAdded: false
+    },
+    {
+        id: 12,
+        title: "Crispy Chicken Shawarma Wrap",
+        category: "Main Course",
+        difficulty: "Medium",
+        prepTime: "35 mins",
+        servings: 4,
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80",
+        description: "Juicy marinated chicken strips seared until golden and wrapped in toasted flatbread with garlic sauce, pickles, and fresh tomatoes.",
+        ingredients: [
+            "1.5 lb boneless chicken thighs, thinly sliced",
+            "4 large flatbreads or saj wraps",
+            "2 tbsp olive oil",
+            "2 tbsp plain yogurt",
+            "1 tbsp lemon juice",
+            "1 tsp cumin, 1 tsp paprika, 1/2 tsp turmeric",
+            "1/2 tsp cinnamon and garlic powder",
+            "1/2 cup garlic sauce (toum)",
+            "Sliced pickled turnips and cucumbers",
+            "1 tomato, thinly sliced"
+        ],
+        instructions: [
+            "Toss chicken strips with olive oil, yogurt, lemon juice, cumin, paprika, turmeric, cinnamon, garlic powder, salt, and pepper.",
+            "Marinate for at least 15 minutes (or overnight in the fridge for deeper flavor).",
+            "Sear marinated chicken in a hot skillet over medium-high heat for 8–10 minutes until browned at the edges and cooked through.",
+            "Spread garlic sauce down the center of each flatbread and layer with chicken, pickles, and tomatoes.",
+            "Roll tightly and toast the wraps seam-side down in a dry skillet until crisp and golden."
+        ],
+        isUserAdded: false
+    },
+    {
+        id: 13,
+        title: "Classic Ful Medames Bowl",
+        category: "Breakfast",
+        difficulty: "Easy",
+        prepTime: "15 mins",
+        servings: 2,
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=800&q=80",
+        description: "Traditional Egyptian breakfast stew of slow-simmered fava beans mashed with olive oil, lemon juice, cumin, and fresh chopped veggies.",
+        ingredients: [
+            "2 cans (15 oz each) fava beans",
+            "3 tbsp extra virgin olive oil",
+            "2 tbsp fresh lemon juice",
+            "2 cloves garlic, finely minced",
+            "1 tsp ground cumin",
+            "1 small tomato, diced",
+            "1/4 cup fresh parsley, chopped",
+            "Salt, pepper, and chili flakes"
+        ],
+        instructions: [
+            "Warm fava beans with a splash of their liquid in a small saucepan over medium heat.",
+            "Gently mash half the beans with a fork or potato masher so the texture stays chunky and creamy.",
+            "Stir in minced garlic, cumin, lemon juice, salt, and pepper.",
+            "Transfer to a shallow serving bowl and drizzle generously with extra virgin olive oil.",
+            "Top with diced tomato, fresh parsley, and a pinch of chili flakes before serving with pita bread."
+        ],
+        isUserAdded: false
+    },
+    {
+        id: 14,
+        title: "Grilled Halloumi & Avocado Salad",
+        category: "Healthy",
+        difficulty: "Easy",
+        prepTime: "15 mins",
+        servings: 2,
+        rating: 4.7,
+        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
+        description: "Warm golden slices of grilled halloumi cheese paired with creamy avocado, crisp mixed greens, cherry tomatoes, and honey-lemon dressing.",
+        ingredients: [
+            "8 oz halloumi cheese, sliced 1/2-inch thick",
+            "4 cups mixed salad greens",
+            "1 ripe avocado, sliced",
+            "1 cup cherry tomatoes, halved",
+            "1/2 cucumber, thinly sliced",
+            "2 tbsp extra virgin olive oil",
+            "1 tbsp fresh lemon juice",
+            "1 tsp honey",
+            "Pinch of salt and black pepper"
+        ],
+        instructions: [
+            "Whisk together olive oil, lemon juice, honey, salt, and pepper in a small bowl.",
+            "Heat a non-stick skillet or grill pan over medium-high heat.",
+            "Cook halloumi slices for 2 minutes per side until deeply golden with crisp edges.",
+            "Arrange mixed greens, cherry tomatoes, cucumber, and sliced avocado in bowls.",
+            "Top with warm grilled halloumi, drizzle with dressing, and serve immediately."
+        ],
+        isUserAdded: false
+    },
+    {
+        id: 15,
+        title: "One-Pan Garlic Butter Shrimp Pasta",
+        category: "Quick & Easy",
+        difficulty: "Easy",
+        prepTime: "20 mins",
+        servings: 3,
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=800&q=80",
+        description: "Succulent garlic-butter shrimp tossed with al dente linguine, bright lemon zest, red chili flakes, and fresh parsley in under 20 minutes.",
+        ingredients: [
+            "10 oz linguine or spaghetti",
+            "1 lb raw shrimp, peeled and deveined",
+            "3 tbsp unsalted butter",
+            "1 tbsp olive oil",
+            "4 cloves garlic, minced",
+            "1/2 tsp red chili flakes",
+            "1 lemon (zest and juice)",
+            "1/4 cup fresh parsley, chopped",
+            "1/4 cup grated Parmesan cheese"
+        ],
+        instructions: [
+            "Boil pasta in salted water until al dente, reserving 1/2 cup of pasta cooking water before draining.",
+            "In a large skillet, melt butter with olive oil over medium-high heat.",
+            "Add shrimp seasoned with salt and pepper and sear for 2 minutes per side until pink; remove temporarily.",
+            "Sauté minced garlic and chili flakes for 30 seconds until aromatic.",
+            "Toss in cooked pasta, lemon juice, lemon zest, and a splash of reserved pasta water.",
+            "Return shrimp to the pan, sprinkle with Parmesan and fresh parsley, and serve hot."
+        ],
+        isUserAdded: false
+    },
+    {
+        id: 16,
+        title: "Egyptian Molokhia with Chicken & Rice",
+        category: "Main Course",
+        difficulty: "Medium",
+        prepTime: "50 mins",
+        servings: 4,
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
+        description: "Comforting Egyptian green soup simmered in rich chicken broth and finished with a sizzling garlic-coriander tasha, served beside fluffy rice.",
+        ingredients: [
+            "14 oz finely chopped molokhia leaves (fresh or frozen)",
+            "4 cups seasoned chicken broth",
+            "1/2 cup cooked shredded chicken",
+            "2 tbsp ghee or unsalted butter",
+            "6 cloves garlic, minced",
+            "1.5 tsp ground coriander",
+            "2 cups cooked white rice",
+            "Salt and black pepper"
+        ],
+        instructions: [
+            "Bring chicken broth to a gentle simmer in a medium pot and season to taste.",
+            "Stir in finely chopped molokhia leaves and whisk steadily until smooth. Do not let it boil vigorously.",
+            "Reduce heat to very low while preparing the garlic tasha.",
+            "In a small skillet, melt ghee over medium heat and sauté minced garlic with ground coriander until golden and fragrant.",
+            "Pour the sizzling garlic-coriander mixture straight into the molokhia pot and gently swirl to combine.",
+            "Serve hot alongside bowls of fluffy white rice and tender chicken."
+        ],
+        isUserAdded: false
+    },
+    {
+        id: 17,
+        title: "Greek Chickpea & Lemon Soup",
+        category: "Healthy",
+        difficulty: "Medium",
+        prepTime: "30 mins",
+        servings: 4,
+        rating: 4.6,
+        image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80",
+        description: "Velvety, protein-rich chickpea soup simmered with carrots, rosemary, garlic, olive oil, and a bright finish of fresh lemon juice.",
+        ingredients: [
+            "2 cans (15 oz each) chickpeas, drained",
+            "4 cups vegetable broth",
+            "1 large onion, chopped",
+            "2 carrots, diced",
+            "3 cloves garlic, minced",
+            "2 tbsp extra virgin olive oil",
+            "1 tsp dried rosemary or oregano",
+            "3 tbsp fresh lemon juice",
+            "Salt and freshly cracked black pepper"
+        ],
+        instructions: [
+            "Heat olive oil in a soup pot over medium heat and sauté onion and carrots for 6 minutes until softened.",
+            "Add minced garlic and rosemary and cook for 1 minute.",
+            "Stir in chickpeas and vegetable broth, bring to a boil, then simmer uncovered for 18 minutes.",
+            "Lightly blend about one-third of the soup with an immersion blender (or mash with a spoon) for a creamy broth.",
+            "Remove from heat, stir in fresh lemon juice, adjust seasoning, and serve warm."
+        ],
+        isUserAdded: false
+    },
+    {
+        id: 18,
+        title: "Fluffy Banana Cinnamon Pancakes",
+        category: "Breakfast",
+        difficulty: "Easy",
+        prepTime: "20 mins",
+        servings: 3,
+        rating: 4.7,
+        image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80",
+        description: "Light, golden buttermilk-style pancakes naturally sweetened with mashed ripe banana, warm cinnamon, and a drizzle of maple syrup.",
+        ingredients: [
+            "1.5 cups all-purpose flour",
+            "2 ripe bananas, mashed",
+            "1 cup milk",
+            "1 large egg",
+            "2 tbsp melted butter",
+            "2 tsp baking powder",
+            "1 tsp ground cinnamon",
+            "1 tsp vanilla extract",
+            "Pinch of salt and maple syrup for serving"
+        ],
+        instructions: [
+            "In a large bowl, whisk together flour, baking powder, cinnamon, and salt.",
+            "In another bowl, mix mashed bananas, milk, egg, melted butter, and vanilla extract until smooth.",
+            "Pour wet ingredients into dry ingredients and gently fold until just combined (a few small lumps are fine).",
+            "Heat a lightly greased skillet over medium heat and ladle 1/4 cup batter per pancake.",
+            "Cook until bubbles form on the surface, flip, and cook 1–2 minutes more until golden.",
+            "Stack warm pancakes and serve with extra banana slices and maple syrup."
+        ],
+        isUserAdded: false
+    },
+    {
+        id: 19,
+        title: "Creamy Classic Tiramisu",
+        category: "Dessert",
+        difficulty: "Medium",
+        prepTime: "30 mins",
+        servings: 6,
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
+        description: "Layered no-bake Italian dessert featuring espresso-dipped ladyfingers, silky mascarpone cream, and a rich dusting of unsweetened cocoa.",
+        ingredients: [
+            "16 oz mascarpone cheese, softened",
+            "1 cup heavy whipping cream, chilled",
+            "1/2 cup granulated sugar",
+            "1 tsp vanilla extract",
+            "1 cup strong brewed espresso, cooled",
+            "24 ladyfinger biscuits (savoiardi)",
+            "2 tbsp unsweetened cocoa powder"
+        ],
+        instructions: [
+            "Whip chilled heavy cream with half of the sugar until soft peaks form.",
+            "In a separate bowl, beat mascarpone cheese with the remaining sugar and vanilla extract until smooth.",
+            "Gently fold the whipped cream into the mascarpone mixture.",
+            "Quickly dip each ladyfinger into cooled espresso (about 1 second per side) and arrange a single layer in a dish.",
+            "Spread half the mascarpone cream over the biscuits, repeat with a second layer of dipped ladyfingers, and top with the remaining cream.",
+            "Dust generously with cocoa powder and chill for at least 4 hours before slicing."
+        ],
+        isUserAdded: false
+    },
+    {
+        id: 20,
+        title: "Pistachio Rose Kunafa",
+        category: "Dessert",
+        difficulty: "Hard",
+        prepTime: "45 mins",
+        servings: 6,
+        rating: 5.0,
+        image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80",
+        description: "Golden crispy shredded kataifi pastry baked with molten sweet cheese, soaked in rosewater sugar syrup, and crowned with crushed pistachios.",
+        ingredients: [
+            "1 lb shredded kataifi (kunafa) pastry",
+            "1 cup unsalted butter or ghee, melted",
+            "12 oz sweet ricotta or mozzarella cheese",
+            "1 cup granulated sugar",
+            "3/4 cup water",
+            "1 tbsp lemon juice",
+            "1 tsp rosewater",
+            "1/2 cup finely crushed pistachios"
+        ],
+        instructions: [
+            "Simmer sugar, water, and lemon juice for 10 minutes to make the syrup. Stir in rosewater and let cool completely.",
+            "Pull apart the shredded kunafa pastry and coat thoroughly with melted butter or ghee.",
+            "Press half the buttered pastry firmly into a greased 9-inch round baking pan.",
+            "Spread the cheese evenly across the pastry, leaving a small border around the edge.",
+            "Cover with the remaining pastry, press down gently, and bake at 375°F (190°C) for 25–30 minutes until deeply golden and crisp.",
+            "Invert onto a serving platter, drizzle immediately with cooled rosewater syrup, and scatter generously with crushed pistachios."
+        ],
+        isUserAdded: false
     }
 ];
 

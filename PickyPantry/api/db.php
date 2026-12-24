@@ -11,8 +11,10 @@ function db() {
     $pdo->exec('CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL, email TEXT NOT NULL, subject TEXT NOT NULL, message TEXT NOT NULL,
         created TEXT DEFAULT CURRENT_TIMESTAMP)');
-    if (!$pdo->query('SELECT COUNT(*) FROM recipes')->fetchColumn()) {
-        foreach (json_decode(file_get_contents(__DIR__ . '/../data/recipes.json'), true) as $r) {
+    $existing = $pdo->query('SELECT title FROM recipes WHERE isUserAdded = 0')->fetchAll(PDO::FETCH_COLUMN);
+    $existingMap = array_flip($existing);
+    foreach (json_decode(file_get_contents(__DIR__ . '/../data/recipes.json'), true) as $r) {
+        if (!isset($existingMap[$r['title']])) {
             insertRecipe($pdo, $r, 0);
         }
     }
