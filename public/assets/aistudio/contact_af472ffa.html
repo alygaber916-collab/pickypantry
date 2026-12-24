@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!-- PAGE: Contact. Message form, checked in js/contact.js and again in api/contact.php -->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PickyPantry &mdash; Contact</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- HEADER: site name + navigation, filled by renderHeader() in js/shared.js (same on every page) -->
+    <div id="site-header"></div>
+
+    <div class="section">
+        <div class="container">
+            <!-- FORM CARD: title, short text and the form -->
+            <div class="form-card">
+                <h1 class="u5 section-title">Contact Us</h1>
+                <p class="u6">Have a recipe suggestion or feedback? Send us a message below.</p>
+                <!-- CONTACT FORM: each field has its own error message (span with class error-msg) -->
+                <form id="contact-form" action="#">
+<div class="form-body">
+                    <div class="form-group">
+                        <label for="c-name">Full Name *</label>
+                        <input type="text" id="c-name" title="Your full name" />
+                        <span class="error-msg" id="err-c-name">Please enter a valid name (letters and spaces only, min 2 chars).</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-email">Email Address *</label>
+                        <input type="text" id="c-email" title="you@example.com" />
+                        <span class="error-msg" id="err-c-email">Please enter a valid email address.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-subject">Subject *</label>
+                        <input type="text" id="c-subject" title="Recipe suggestion, bug report..." />
+                        <span class="error-msg" id="err-c-subject">Subject must be at least 3 characters.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-message">Message *</label>
+                        <textarea id="c-message" rows="5" cols="40" title="Write your message here..."></textarea>
+                        <span class="error-msg" id="err-c-message">Message must be at least 10 characters.</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </div>
+</form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER: filled by renderFooter() in js/shared.js (same on every page) -->
+    <div id="site-footer"></div>
+
+    <!-- SCRIPTS: shared.js first, because the page script uses its functions -->
+    <script type="text/javascript" src="js/shared.js"></script>
+    <script type="text/javascript" src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!-- PAGE: About. Project description and team table. Behaviour: js/about.js -->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PickyPantry &mdash; About</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- HEADER: site name + navigation, filled by renderHeader() in js/shared.js (same on every page) -->
+    <div id="site-header"></div>
+
+    <div class="section">
+        <div class="container">
+            <!-- INTRO: what the project is -->
+            <h1 class="u2 section-title">About PickyPantry</h1>
+            <p class="u3">
+                PickyPantry is a responsive recipe discovery and management web application built for the <strong>E-JUST University CNC111: Network and Web Programming</strong> course (Phase I &amp; Phase II). It helps users search dishes by ingredients, add their own recipes with full client-side RegEx validation, and export data in both JSON and XML formats.
+            </p>
+
+            <!-- TEAM: replace each "Enter ID" and "Enter Team Member Name"; keep rows ordered by ID -->
+            <h2 class="u4">Team Information (Ordered by ID)</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student ID</th>
+                        <th>Full Name (English)</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><em>Enter ID</em></td>
+                        <td><em>Enter Team Member 1 Name</em></td>
+                        <td>Frontend &amp; XHTML/CSS</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><em>Enter ID</em></td>
+                        <td><em>Enter Team Member 2 Name</em></td>
+                        <td>JavaScript &amp; Validation</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><em>Enter ID</em></td>
+                        <td><em>Enter Team Member 3 Name</em></td>
+                        <td>JSON/XML &amp; Documentation</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER: filled by renderFooter() in js/shared.js (same on every page) -->
+    <div id="site-footer"></div>
+
+    <!-- SCRIPTS: shared.js first, because the page script uses its functions -->
+    <script type="text/javascript" src="js/shared.js"></script>
+    <script type="text/javascript" src="js/about.js"></script>
+</body>
+</html>

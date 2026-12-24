@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!-- PAGE: Home. Hero search, category cards, trending recipes. Behaviour: js/script.js -->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PickyPantry &mdash; Home</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- HEADER: site name + navigation, filled by renderHeader() in js/shared.js (same on every page) -->
+    <div id="site-header"></div>
+
+    <div>
+        <!-- HERO: title, search box and the two main buttons -->
+        <div class="hero">
+            <div class="container">
+                <h1>Cook Smarter with What&rsquo;s in Your Pantry</h1>
+                <p>Discover curated recipes, filter by ingredients you already have, and share your own favorite dishes with the community.</p>
+                <!-- SEARCH: js/script.js opens recipe.html?q=... (commas separate ingredients) -->
+                <form id="hero-search-form" class="hero-search" action="#">
+<div class="form-body">
+                    <input type="text" id="hero-search-input" title="Search by recipe or ingredients, separated by commas (e.g. lentils, rice)..." />
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+</form>
+                <div class="u7">
+                    <a href="recipe.html" class="btn btn-secondary">Browse All Recipes</a>
+                    <button type="button" class="u8 btn btn-outline" onclick="openAddRecipeModal()">+ Add Your Recipe</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Categories</h2>
+                </div>
+                <div class="category-grid">
+                    <!-- CATEGORY CARDS: each one opens recipe.html with that category selected -->
+                    <div class="category-card" onclick="goToCategory('Main Course')">
+                        <div class="icon">🍝</div>
+                        <h3>Main Course</h3>
+                    </div>
+                    <div class="category-card" onclick="goToCategory('Healthy')">
+                        <div class="icon">🥗</div>
+                        <h3>Healthy</h3>
+                    </div>
+                    <div class="category-card" onclick="goToCategory('Quick &amp; Easy')">
+                        <div class="icon">⚡</div>
+                        <h3>Quick &amp; Easy</h3>
+                    </div>
+                    <div class="category-card" onclick="goToCategory('Breakfast')">
+                        <div class="icon">🥣</div>
+                        <h3>Breakfast</h3>
+                    </div>
+                    <div class="category-card" onclick="goToCategory('Dessert')">
+                        <div class="icon">🍫</div>
+                        <h3>Dessert</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="u9 section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Trending Recipes</h2>
+                    <a href="recipe.html" class="btn btn-outline">View All Recipes &rarr;</a>
+                </div>
+                <!-- TRENDING: first six recipes, inserted by js/script.js -->
+                <div id="trending-grid" class="recipe-grid"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="container">
+                <div class="u10 section-header">
+                    <h2 class="section-title">How PickyPantry Works</h2>
+                </div>
+                <!-- HOW IT WORKS: three static steps -->
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Search Ingredients</h3>
+                        <p>Type whatever you have on hand and filter by category or difficulty level.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Cook Step-by-Step</h3>
+                        <p>Follow clear, printable instructions with exact prep times and serving sizes.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Share Your Own</h3>
+                        <p>Use the <strong>+ Add Recipe</strong> button to save and export your custom dishes as JSON or XML.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER: filled by renderFooter() in js/shared.js (same on every page) -->
+    <div id="site-footer"></div>
+
+    <!-- SCRIPTS: shared.js first, because the page script uses its functions -->
+    <script type="text/javascript" src="js/shared.js"></script>
+    <script type="text/javascript" src="js/script.js"></script>
+</body>
+</html>

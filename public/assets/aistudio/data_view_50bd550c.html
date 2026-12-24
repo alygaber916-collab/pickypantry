@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!-- PAGE: JSON and XML. Shows the data returned by api/recipes.php. Behaviour: js/data_view.js -->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PickyPantry &mdash; JSON &amp; XML Data Interchange</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- HEADER: site name + navigation, filled by renderHeader() in js/shared.js (same on every page) -->
+    <div id="site-header"></div>
+
+    <div class="section">
+        <div class="container">
+            <!-- PAGE TITLE + download buttons -->
+            <div class="section-header">
+                <h1 class="section-title">JSON &amp; XML Data Interchange</h1>
+                <div class="u11">
+                    <button type="button" class="btn btn-primary" onclick="downloadJSON()">Download recipes.json</button>
+                    <button type="button" class="btn btn-secondary" onclick="downloadXML()">Download recipes.xml</button>
+                </div>
+            </div>
+            <p class="u12">
+                Live serialization and parsing of all PickyPantry recipes (including any custom recipes you add) using <code>JSON.parse()</code> and <code>DOMParser()</code>.
+            </p>
+
+            <h2 class="u4">JSON Format</h2>
+            <!-- JSON: status line and preview -->
+            <p class="u13" id="json-status"></p>
+            <pre id="json-preview" class="u14 code-block"></pre>
+
+            <h2 class="u4">XML Format</h2>
+            <!-- XML: status line and preview -->
+            <p class="u13" id="xml-status"></p>
+            <pre id="xml-preview" class="code-block"></pre>
+        </div>
+    </div>
+
+    <!-- FOOTER: filled by renderFooter() in js/shared.js (same on every page) -->
+    <div id="site-footer"></div>
+
+    <!-- SCRIPTS: shared.js first, because the page script uses its functions -->
+    <script type="text/javascript" src="js/shared.js"></script>
+    <script type="text/javascript" src="js/data_view.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "PickyPantry",
+  "description": "Responsive recipe discovery and management web application built for mobile and desktop without requiring a PHP server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

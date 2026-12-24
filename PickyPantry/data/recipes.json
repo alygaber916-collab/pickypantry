@@ -1,0 +1,287 @@
+[
+  {
+    "id": 1,
+    "title": "Authentic Egyptian Koshari",
+    "category": "Main Course",
+    "difficulty": "Medium",
+    "prepTime": "45 mins",
+    "servings": 4,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80",
+    "description": "Egypt's beloved national dish featuring layers of rice, brown lentils, pasta, crispy fried onions, chickpeas, and spicy tomato-vinegar sauce.",
+    "ingredients": [
+      "1 cup brown lentils",
+      "1 cup short-grain rice",
+      "1 cup elbow macaroni",
+      "1 can (15 oz) chickpeas, drained",
+      "2 large onions, thinly sliced",
+      "1 can (14 oz) crushed tomatoes",
+      "4 cloves garlic, minced",
+      "2 tbsp white vinegar",
+      "1 tsp cumin, 1/2 tsp chili flakes",
+      "Salt, pepper, and vegetable oil"
+    ],
+    "instructions": [
+      "Fry thinly sliced onions in vegetable oil until deep golden brown and crispy. Drain on paper towels.",
+      "Boil brown lentils in salted water for 15 minutes until tender, then drain.",
+      "Cook rice using a little of the reserved onion oil, adding lentils halfway through to steam together.",
+      "Boil elbow macaroni until al dente and drain.",
+      "For the sauce, saut\u00e9 minced garlic in oil, add cumin, chili flakes, vinegar, and crushed tomatoes. Simmer for 15 minutes.",
+      "Assemble layers: rice & lentils, macaroni, chickpeas, spiced tomato sauce, and top generously with crispy onions."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Creamy Garlic Tuscan Chicken",
+    "category": "Main Course",
+    "difficulty": "Easy",
+    "prepTime": "30 mins",
+    "servings": 4,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
+    "description": "Golden pan-seared chicken breasts simmered in a rich parmesan cream sauce with sun-dried tomatoes and fresh baby spinach.",
+    "ingredients": [
+      "4 boneless skinless chicken breasts",
+      "2 tbsp olive oil",
+      "1 cup heavy cream",
+      "1/2 cup chicken broth",
+      "1/2 cup grated Parmesan cheese",
+      "1/2 cup sun-dried tomatoes, chopped",
+      "2 cups fresh baby spinach",
+      "3 cloves garlic, minced",
+      "1 tsp Italian seasoning"
+    ],
+    "instructions": [
+      "Season chicken breasts with salt, pepper, and Italian seasoning. Sear in olive oil until golden and cooked through. Set aside.",
+      "In the same skillet, saut\u00e9 minced garlic and sun-dried tomatoes for 1 minute.",
+      "Pour in heavy cream and chicken broth, scraping up browned bits from the pan.",
+      "Stir in Parmesan cheese until melted and smooth.",
+      "Add baby spinach and cook until just wilted.",
+      "Return chicken to the skillet, spoon sauce over top, and simmer for 3 minutes before serving."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Mediterranean Quinoa Bowl",
+    "category": "Healthy",
+    "difficulty": "Easy",
+    "prepTime": "20 mins",
+    "servings": 2,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+    "description": "A refreshing, protein-packed bowl with fluffy quinoa, cucumber, cherry tomatoes, kalamata olives, feta, and lemon-herb dressing.",
+    "ingredients": [
+      "1 cup cooked quinoa",
+      "1/2 cup cherry tomatoes, halved",
+      "1/2 cucumber, diced",
+      "1/4 cup Kalamata olives, sliced",
+      "1/4 cup crumbled feta cheese",
+      "1/4 red onion, finely diced",
+      "2 tbsp extra virgin olive oil",
+      "1 tbsp fresh lemon juice",
+      "1 tsp dried oregano"
+    ],
+    "instructions": [
+      "Cook quinoa according to package directions and let cool slightly.",
+      "Whisk together olive oil, lemon juice, dried oregano, salt, and pepper.",
+      "Combine quinoa, tomatoes, cucumber, olives, and red onion in a large bowl.",
+      "Drizzle with dressing and toss gently.",
+      "Top with crumbled feta cheese and serve immediately."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Classic Margherita Pizza",
+    "category": "Main Course",
+    "difficulty": "Medium",
+    "prepTime": "35 mins",
+    "servings": 2,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80",
+    "description": "Authentic Neapolitan-style pizza with a crisp golden crust, San Marzano tomato sauce, fresh mozzarella, and sweet basil leaves.",
+    "ingredients": [
+      "1 ball fresh pizza dough",
+      "1/2 cup crushed San Marzano tomatoes",
+      "8 oz fresh mozzarella, sliced",
+      "Fresh basil leaves",
+      "1 tbsp extra virgin olive oil",
+      "1 clove garlic, minced",
+      "Pinch of sea salt"
+    ],
+    "instructions": [
+      "Preheat oven to its highest setting (475\u2013500\u00b0F / 245\u2013260\u00b0C) with a baking sheet inside.",
+      "Mix crushed tomatoes with minced garlic, olive oil, and a pinch of salt.",
+      "Stretch pizza dough into a 12-inch round on parchment paper.",
+      "Spread tomato sauce evenly and arrange fresh mozzarella slices on top.",
+      "Bake for 10\u201312 minutes until the crust is blistered and cheese is bubbly.",
+      "Garnish with fresh basil leaves and a drizzle of olive oil."
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Spicy Thai Peanut Noodles",
+    "category": "Quick & Easy",
+    "difficulty": "Easy",
+    "prepTime": "15 mins",
+    "servings": 2,
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+    "description": "Chewy rice noodles tossed in a velvety, sweet-and-spicy peanut sauce with crunchy bell peppers, carrots, and roasted peanuts.",
+    "ingredients": [
+      "6 oz rice noodles",
+      "3 tbsp creamy peanut butter",
+      "2 tbsp soy sauce",
+      "1 tbsp lime juice",
+      "1 tbsp honey or maple syrup",
+      "1 tsp sriracha (adjust to taste)",
+      "1/2 cup shredded carrots",
+      "1/2 red bell pepper, sliced",
+      "2 tbsp crushed roasted peanuts"
+    ],
+    "instructions": [
+      "Cook rice noodles according to package instructions, then drain and rinse under cool water.",
+      "Whisk peanut butter, soy sauce, lime juice, honey, sriracha, and 2 tbsp warm water until smooth.",
+      "Toss noodles with the peanut sauce, shredded carrots, and sliced bell pepper.",
+      "Top with crushed roasted peanuts and serve warm or chilled."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Berry Overnight Oats",
+    "category": "Breakfast",
+    "difficulty": "Easy",
+    "prepTime": "5 mins",
+    "servings": 1,
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=800&q=80",
+    "description": "No-cook creamy rolled oats soaked overnight with Greek yogurt, chia seeds, honey, and fresh mixed berries.",
+    "ingredients": [
+      "1/2 cup old-fashioned rolled oats",
+      "1/2 cup milk of choice",
+      "1/4 cup plain Greek yogurt",
+      "1 tbsp chia seeds",
+      "1 tbsp honey",
+      "1/2 tsp vanilla extract",
+      "1/2 cup mixed fresh berries"
+    ],
+    "instructions": [
+      "In a jar or container, combine oats, milk, Greek yogurt, chia seeds, honey, and vanilla extract.",
+      "Stir well until no dry oats remain.",
+      "Fold in half of the mixed berries.",
+      "Cover and refrigerate overnight (or at least 4 hours).",
+      "Top with the remaining fresh berries before enjoying."
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Crispy Honey Garlic Salmon",
+    "category": "Healthy",
+    "difficulty": "Medium",
+    "prepTime": "25 mins",
+    "servings": 2,
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80",
+    "description": "Pan-seared salmon fillets with crisp skin glazed in a sticky, savory honey-garlic soy reduction.",
+    "ingredients": [
+      "2 salmon fillets (6 oz each)",
+      "3 tbsp honey",
+      "2 tbsp soy sauce",
+      "3 cloves garlic, minced",
+      "1 tbsp butter",
+      "1 tbsp olive oil",
+      "1/2 lemon, juiced",
+      "Salt, pepper, and sesame seeds"
+    ],
+    "instructions": [
+      "Pat salmon dry and season with salt and pepper.",
+      "Heat olive oil in a skillet over medium-high heat. Sear salmon skin-side down for 4\u20135 minutes until crispy.",
+      "Flip salmon and add butter, garlic, honey, soy sauce, and lemon juice.",
+      "Baste the salmon with the bubbling glaze for 2\u20133 minutes until cooked through.",
+      "Garnish with sesame seeds and serve immediately."
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Vegetable Stir-Fry with Tofu",
+    "category": "Quick & Easy",
+    "difficulty": "Easy",
+    "prepTime": "20 mins",
+    "servings": 3,
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
+    "description": "Golden crispy tofu cubes stir-fried with broccoli, snap peas, and carrots in a glossy ginger-soy sauce.",
+    "ingredients": [
+      "14 oz extra-firm tofu, cubed",
+      "2 cups broccoli florets",
+      "1 cup snap peas",
+      "1 carrot, sliced thinly",
+      "3 tbsp soy sauce",
+      "1 tbsp sesame oil",
+      "1 tsp grated fresh ginger",
+      "1 tbsp cornstarch mixed with 2 tbsp water"
+    ],
+    "instructions": [
+      "Press tofu and cut into cubes. Pan-fry in sesame oil until golden on all sides. Remove from pan.",
+      "Stir-fry broccoli, snap peas, and carrots for 4\u20135 minutes until tender-crisp.",
+      "Add grated ginger, soy sauce, and cornstarch slurry to the pan.",
+      "Stir until the sauce thickens and becomes glossy.",
+      "Return tofu to the pan, toss to coat, and serve over steamed rice."
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Chocolate Lava Cake",
+    "category": "Dessert",
+    "difficulty": "Hard",
+    "prepTime": "25 mins",
+    "servings": 2,
+    "rating": 5.0,
+    "image": "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=800&q=80",
+    "description": "Decadent individual dark chocolate cakes with lightly baked edges and a warm, gooey molten center.",
+    "ingredients": [
+      "4 oz bittersweet dark chocolate",
+      "1/2 cup unsalted butter",
+      "1 cup powdered sugar",
+      "2 whole eggs + 2 egg yolks",
+      "6 tbsp all-purpose flour",
+      "1 tsp vanilla extract",
+      "Pinch of salt"
+    ],
+    "instructions": [
+      "Preheat oven to 425\u00b0F (220\u00b0C). Grease two ramekins and dust lightly with cocoa powder.",
+      "Melt chocolate and butter together in a heatproof bowl over simmering water.",
+      "Stir in powdered sugar until smooth.",
+      "Whisk in whole eggs, egg yolks, vanilla extract, and salt.",
+      "Gently fold in flour until just combined.",
+      "Divide batter between ramekins and bake for 12\u201314 minutes until edges are firm and centers are soft. Let rest 1 minute, invert onto plates, and serve."
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Classic Beef Tacos",
+    "category": "Main Course",
+    "difficulty": "Easy",
+    "prepTime": "20 mins",
+    "servings": 4,
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=80",
+    "description": "Seasoned ground beef stuffed into warm taco shells with shredded lettuce, diced tomatoes, cheddar cheese, and lime crema.",
+    "ingredients": [
+      "1 lb ground beef",
+      "8 taco shells or small flour tortillas",
+      "1 tbsp chili powder",
+      "1 tsp cumin",
+      "1/2 tsp paprika and garlic powder",
+      "1 cup shredded lettuce",
+      "1 cup diced tomatoes",
+      "1 cup shredded cheddar cheese",
+      "1/2 cup sour cream"
+    ],
+    "instructions": [
+      "Brown ground beef in a skillet over medium heat; drain excess grease.",
+      "Stir in chili powder, cumin, paprika, garlic powder, salt, and 1/4 cup water. Simmer 5 minutes.",
+      "Warm taco shells in the oven for 3\u20134 minutes.",
+      "Fill each shell with seasoned beef and top with lettuce, tomatoes, cheddar cheese, and sour cream."
+    ]
+  }
+]

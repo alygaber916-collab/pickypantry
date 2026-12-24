@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!-- PAGE: Browse Recipes. Search, filters, results and the recipe detail window. Behaviour: js/recipe.js -->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PickyPantry &mdash; Browse Recipes</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- HEADER: site name + navigation, filled by renderHeader() in js/shared.js (same on every page) -->
+    <div id="site-header"></div>
+
+    <div class="section">
+        <div class="container">
+            <!-- PAGE TITLE + add recipe button -->
+            <div class="section-header">
+                <h1 class="section-title">Browse Recipes</h1>
+                <button type="button" class="btn btn-primary" onclick="openAddRecipeModal()">+ Add New Recipe</button>
+            </div>
+
+            <!-- FILTERS: search (one or more ingredients, comma separated), category, difficulty -->
+            <div class="filters-bar">
+                <input type="text" id="search-input" title="Search title, description, or ingredient. Separate several with commas..." />
+                <select id="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Main Course">Main Course</option>
+                    <option value="Healthy">Healthy</option>
+                    <option value="Quick &amp; Easy">Quick &amp; Easy</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Dessert">Dessert</option>
+                </select>
+                <select id="difficulty-filter">
+                    <option value="All">All Difficulties</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+            </div>
+
+            <!-- RESULTS: count and recipe cards, inserted by js/recipe.js -->
+            <p class="u1" id="results-count"></p>
+            <div id="all-recipes-grid" class="recipe-grid"></div>
+        </div>
+    </div>
+
+    <!-- DETAIL WINDOW: one recipe, opened by ?id=... (only this part is printed) -->
+    <div id="detail-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button type="button" class="modal-close" onclick="closeDetailModal()" title="Close">&times;</button>
+            <div id="detail-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER: filled by renderFooter() in js/shared.js (same on every page) -->
+    <div id="site-footer"></div>
+
+    <!-- SCRIPTS: shared.js first, because the page script uses its functions -->
+    <script type="text/javascript" src="js/shared.js"></script>
+    <script type="text/javascript" src="js/recipe.js"></script>
+</body>
+</html>

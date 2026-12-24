@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2f6b45;
+  --color-primary-dark: #1f4d31;
+  --color-secondary: #1d2a22;
+  --color-accent: #f3d35b;
+  --color-bg-light: #fafbf6;
+  --color-surface: #ffffff;
+  --color-text-muted: #5d6b61;
+  --color-border-sage: #dde4d4;
+  --color-danger: #b3261e;
+  --color-danger-dark: #8c1d17;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    background-color: #fafbf6;
+    color: #1d2a22;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@keyframes slideInToast {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.toast-enter {
+  animation: slideInToast 0.25s ease-out forwards;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .print-recipe-modal {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .print-recipe-card {
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+  }
+  .print-hidden-when-modal {
+    display: none !important;
+  }
+}
