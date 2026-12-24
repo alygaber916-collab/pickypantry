@@ -113,20 +113,29 @@ function getDb() {
   }
 
   // Seed default Admin account (supports env var overrides for rotation)
-  const adminEmail = (process.env.PICKYPANTRY_ADMIN_EMAIL || '').trim().toLowerCase() || 'admin@pickypantry.local';
-  const adminPassword = (process.env.PICKYPANTRY_ADMIN_PASSWORD || '').trim() || 'Admin@Picky2026!';
+  const DEFAULT_ADMIN_EMAIL = 'alygaber@gmail.com';
+  const DEFAULT_ADMIN_PASSWORD_HASH =
+    'scrypt$80231aafb7e770748774452f54ff905d$d67a7fddcecf04c3292a231e8dbb5db35749cbc3c619e422199d1ee5b5ce38e251b8e89d85f1c53e43089219e696348fe2595134def4df62a6e98b50972d1d7c';
 
-  let adminRow = db.prepare('SELECT id, password_hash FROM users WHERE role = ? ORDER BY id ASC LIMIT 1').get('admin');
+  const envAdminEmail = (process.env.PICKYPANTRY_ADMIN_EMAIL || '').trim().toLowerCase();
+  const envAdminPassword = (process.env.PICKYPANTRY_ADMIN_PASSWORD || '').trim();
+  const adminEmail = envAdminEmail || DEFAULT_ADMIN_EMAIL;
+  const adminHash = envAdminPassword ? hashPassword(envAdminPassword) : DEFAULT_ADMIN_PASSWORD_HASH;
+
+  let adminRow = db.prepare('SELECT id, email, password_hash FROM users WHERE role = ? ORDER BY id ASC LIMIT 1').get('admin');
   let adminId;
   if (!adminRow) {
     const info = db
       .prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)')
-      .run('PickyPantry Admin', adminEmail, hashPassword(adminPassword), 'admin');
+      .run('PickyPantry Admin', adminEmail, adminHash, 'admin');
     adminId = Number(info.lastInsertRowid);
   } else {
     adminId = Number(adminRow.id);
-    if (process.env.PICKYPANTRY_ADMIN_PASSWORD && !String(adminRow.password_hash).startsWith('scrypt$')) {
-      db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(adminPassword), adminId);
+    if (envAdminEmail && String(adminRow.email).toLowerCase() !== envAdminEmail) {
+      db.prepare('UPDATE users SET email = ? WHERE id = ?').run(envAdminEmail, adminId);
+    }
+    if (envAdminPassword) {
+      db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(adminHash, adminId);
     }
   }
 

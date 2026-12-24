@@ -77,8 +77,26 @@ if ($action === 'login') {
     $stmt->execute([$email]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if (!$user || !password_verify($password, (string)$user['password_hash'])) {
+    $storedHash = $user ? (string)$user['password_hash'] : '';
+    $passwordValid = false;
+    $needsUpgrade = false;
+    if ($user) {
+        if (password_verify($password, $storedHash)) {
+            $passwordValid = true;
+            $needsUpgrade = password_needs_rehash($storedHash, PASSWORD_DEFAULT);
+        } elseif (strpos($storedHash, '$6$') === 0 && hash_equals($storedHash, crypt($password, $storedHash))) {
+            $passwordValid = true;
+            $needsUpgrade = true;
+        }
+    }
+
+    if (!$user || !$passwordValid) {
         reply(['error' => 'Invalid email or password.'], 401);
+    }
+
+    if ($needsUpgrade) {
+        $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')
+            ->execute([password_hash($password, PASSWORD_DEFAULT), (int)$user['id']]);
     }
 
     session_regenerate_id(true);

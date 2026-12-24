@@ -104,17 +104,24 @@ function db(): PDO {
 function ensureAdminAccount(PDO $pdo): int {
     $envEmail = getenv('PICKYPANTRY_ADMIN_EMAIL');
     $envPass = getenv('PICKYPANTRY_ADMIN_PASSWORD');
-    $adminEmail = strtolower(trim($envEmail !== false && $envEmail !== '' ? $envEmail : 'admin@pickypantry.local'));
-    $adminPassword = $envPass !== false && $envPass !== '' ? $envPass : 'Admin@Picky2026!';
+    $adminEmail = strtolower(trim($envEmail !== false && $envEmail !== '' ? $envEmail : 'alygaber@gmail.com'));
+    $defaultHash = '$6$h2NXNtUwOeFCiVEQ$SppDoiMuZtIfKouMnFgG.x9TcvYBFKyNOzPsbaKvqYOgbDbi16LJk9QepNebgODtvHAxUDZKcUcL8XuAZBlwb1';
+    $hash = ($envPass !== false && $envPass !== '') ? password_hash($envPass, PASSWORD_DEFAULT) : $defaultHash;
 
-    $stmt = $pdo->prepare('SELECT id FROM users WHERE role = ? ORDER BY id ASC LIMIT 1');
+    $stmt = $pdo->prepare('SELECT id, email FROM users WHERE role = ? ORDER BY id ASC LIMIT 1');
     $stmt->execute(['admin']);
-    $existingId = $stmt->fetchColumn();
-    if ($existingId !== false) {
-        return (int)$existingId;
+    $existing = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($existing !== false) {
+        $existingId = (int)$existing['id'];
+        if ($envEmail !== false && $envEmail !== '' && strtolower((string)$existing['email']) !== $adminEmail) {
+            $pdo->prepare('UPDATE users SET email = ? WHERE id = ?')->execute([$adminEmail, $existingId]);
+        }
+        if ($envPass !== false && $envPass !== '') {
+            $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([$hash, $existingId]);
+        }
+        return $existingId;
     }
 
-    $hash = password_hash($adminPassword, PASSWORD_DEFAULT);
     $insert = $pdo->prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)');
     $insert->execute(['PickyPantry Admin', $adminEmail, $hash, 'admin']);
     return (int)$pdo->lastInsertId();
