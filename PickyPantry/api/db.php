@@ -104,8 +104,8 @@ function db(): PDO {
 function ensureAdminAccount(PDO $pdo): int {
     $envEmail = getenv('PICKYPANTRY_ADMIN_EMAIL');
     $envPass = getenv('PICKYPANTRY_ADMIN_PASSWORD');
-    $adminEmail = strtolower(trim($envEmail !== false && $envEmail !== '' ? $envEmail : 'alygaber@gmail.com'));
-    $defaultHash = '$6$h2NXNtUwOeFCiVEQ$SppDoiMuZtIfKouMnFgG.x9TcvYBFKyNOzPsbaKvqYOgbDbi16LJk9QepNebgODtvHAxUDZKcUcL8XuAZBlwb1';
+    $adminEmail = strtolower(trim($envEmail !== false && $envEmail !== '' ? $envEmail : 'alygaber916@gmail.com'));
+    $defaultHash = '$6$3hvzksOsPfhBEicq$MoJzNACVYx6m9fGyHgijtZyER57ObHQ0qaBptslbLHXnPsyVX/hxPnnZZK.nm2XL1TAeDpBfcjIjg1m5vLepD0';
     $hash = ($envPass !== false && $envPass !== '') ? password_hash($envPass, PASSWORD_DEFAULT) : $defaultHash;
 
     $stmt = $pdo->prepare('SELECT id, email FROM users WHERE role = ? ORDER BY id ASC LIMIT 1');

@@ -33,5 +33,5 @@ The schema, default Admin account, and all 30 recipes are recreated automaticall
 
 ## Default Admin Account
 Rotate these credentials via environment variables (`PICKYPANTRY_ADMIN_EMAIL` / `PICKYPANTRY_ADMIN_PASSWORD`) before production deployment:
-- **Email:** `alygaber@gmail.com`
+- **Email:** `alygaber916@gmail.com`
 - **Password:** Stored as a salted hash (rotate anytime via `PICKYPANTRY_ADMIN_EMAIL` / `PICKYPANTRY_ADMIN_PASSWORD` environment variables).

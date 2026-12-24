@@ -113,9 +113,9 @@ function getDb() {
   }
 
   // Seed default Admin account (supports env var overrides for rotation)
-  const DEFAULT_ADMIN_EMAIL = 'alygaber@gmail.com';
+  const DEFAULT_ADMIN_EMAIL = 'alygaber916@gmail.com';
   const DEFAULT_ADMIN_PASSWORD_HASH =
-    'scrypt$80231aafb7e770748774452f54ff905d$d67a7fddcecf04c3292a231e8dbb5db35749cbc3c619e422199d1ee5b5ce38e251b8e89d85f1c53e43089219e696348fe2595134def4df62a6e98b50972d1d7c';
+    'scrypt$a402a061ba9f3602beca6dce8bb8dc54$bb4fd6d1cc2fcf00ea394381b1cc4597a081268844ee4c3d77c74d8bac8ccd2aa43f2b6953352a80e9367fa530ede1f1af8c4ecd8802e916be5ec8b47579ebe3';
 
   const envAdminEmail = (process.env.PICKYPANTRY_ADMIN_EMAIL || '').trim().toLowerCase();
   const envAdminPassword = (process.env.PICKYPANTRY_ADMIN_PASSWORD || '').trim();
